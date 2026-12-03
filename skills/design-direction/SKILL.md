@@ -50,7 +50,8 @@ table, a board, a timeline, a ledger, a feed). For each:
 - type, with real fallbacks and the reason: a system stack is a valid answer,
   and the serif-sans-mono trio needs a reason like any other;
 - colour tokens for light and dark: neutrals, an accent, and one text and
-  background pair for each status the product has, with the reason;
+  background pair for each status the product has, with the reason
+  (`palettes.md` next to this file has 50 starting hue families);
 - what it does badly: one honest risk.
 
 One of the three is the plainest thing that does the job. Each says which
