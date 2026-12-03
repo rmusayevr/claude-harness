@@ -52,6 +52,19 @@ test('design-direction ships the DESIGN.md skeleton its body names', () => {
   assert.match(skeleton, /prefers-color-scheme: dark/);
 });
 
+test('design-direction ships the palette reference its body names, with valid hex values', () => {
+  assert.ok(design.includes('`palettes.md`'), 'the body names palettes.md');
+  const palettes = read('skills', 'design-direction', 'palettes.md');
+  const rows = palettes.split('\n').filter((l) => /^\| \d{2} \|/.test(l));
+  assert.equal(rows.length, 50);
+  for (const row of rows) {
+    const hexes = row.match(/`#[^`]*`/g) ?? [];
+    assert.ok(hexes.length >= 4, `too few colours: ${row}`);
+    for (const h of hexes) assert.match(h, /^`#[0-9A-F]{6}`$/, `not a hex colour: ${h}`);
+  }
+  assert.match(palettes, /4\.5:1/, 'contrast is stated, not assumed');
+});
+
 test('design-direction: three directions, the owner picks, an existing look is written down, a rendered check', () => {
   assert.match(design, /Three directions that differ in kind/);
   assert.match(design, /## 4\. The owner picks/);
